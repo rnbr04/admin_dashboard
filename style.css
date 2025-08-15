@@ -100,3 +100,27 @@ header > form {
 header > div.greeting {
   grid-area: greeting;
 }
+
+/* main */
+main {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  grid-template-rows: repeat(2, 50px 1fr);
+}
+
+/* main projects */
+main > div.projects {
+  grid-row: 2 / -1;
+}
+
+
+
+/* main announcements */
+main > div.announcements {
+  grid-row: 2;
+}
+
+/* main trending */
+main > div.trending {
+  grid-row: 4;
+}
