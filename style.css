@@ -46,3 +46,57 @@ h1, h2, h3, h4, h5, h6 {
 #root, #__next {
   isolation: isolate;
 }
+
+
+/* page layout */
+.container {
+  display: grid;
+  grid-template-columns: [dashboard-start] 1fr [header-start main-start] 4fr;
+  grid-template-rows: [dashboard-start] 80px [main-start] 1fr [dashboard-end main-end];
+}
+
+aside {
+  grid-column: dashboard-start;
+  grid-row: dashboard-start / dashboard-end;
+}
+
+header {
+  grid-column: header-start;
+}
+
+main {
+  grid-column: main-start;
+  grid-row: main-start main-end;
+}
+
+/* dashboard */
+aside {
+  display: grid;
+}
+
+/* header */
+header {
+  display: grid;
+  grid-template-columns: 3fr 2fr;
+  grid-template-rows: repeat(2, 1fr);
+  grid-template-areas:
+    "search profile"
+    "greeting form"
+    ;
+}
+
+header > input[type="search"] {
+  grid-area: search;
+}
+
+header > div.profile {
+  grid-area: profile;
+}
+
+header > form {
+  grid-area: form;
+}
+
+header > div.greeting {
+  grid-area: greeting;
+}
