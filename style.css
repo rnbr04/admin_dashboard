@@ -145,7 +145,7 @@ main > ul.announcements {
 }
 
 /* main trending */
-main > div.trending {
+main > ul.trending {
   background-color: darkorange;
   grid-row: 4;
 }
