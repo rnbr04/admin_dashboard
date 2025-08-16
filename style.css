@@ -54,6 +54,10 @@ ul {
 }
 
 /* page layout */
+body {
+  font-family: system-ui, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+}
+
 .container {
   display: grid;
   grid-template-columns: [dashboard-start] 1fr [header-start main-start] 4fr;
@@ -77,9 +81,28 @@ main {
 
 /* dashboard */
 aside {
-  padding: 15px;
-  display: grid;
   background-color: antiquewhite;
+  padding-left: 15px;
+  padding-top: 15px;
+  display: grid;
+  align-content: start;
+  gap: 40px;
+}
+
+aside > div.title {
+  font-size: 1.5rem;
+  font-weight: bold;
+  display: grid;
+  grid-template-columns: 1fr 5fr;
+}
+
+aside > ul {
+  font-size: 1.25rem;
+  font-weight: 600;
+  display: grid;
+  grid-template-columns: 1fr 5fr;
+  place-content: start;
+  gap: 10px;
 }
 
 /* header */
