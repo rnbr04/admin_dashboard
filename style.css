@@ -48,6 +48,11 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 
+/* my reset */
+ul {
+  list-style: none;
+}
+
 /* page layout */
 .container {
   display: grid;
@@ -122,6 +127,15 @@ main > div.projects {
 
 div.projects > div.card {
   background-color: deeppink;
+  display: grid;
+}
+
+div.card > ul {
+  display: grid;
+  grid-auto-flow: column;
+  align-content: end;
+  justify-content: end;
+  gap: 10px;
 }
 
 /* main announcements */
