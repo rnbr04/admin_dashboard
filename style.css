@@ -72,10 +72,12 @@ main {
 /* dashboard */
 aside {
   display: grid;
+  background-color: antiquewhite;
 }
 
 /* header */
 header {
+  background-color: aqua;
   display: grid;
   grid-template-columns: 3fr 2fr;
   grid-template-rows: repeat(2, 1fr);
@@ -103,6 +105,7 @@ header > div.greeting {
 
 /* main */
 main {
+  background-color: brown;
   display: grid;
   grid-template-columns: 2fr 1fr;
   grid-template-rows: repeat(2, 50px 1fr);
@@ -111,16 +114,24 @@ main {
 /* main projects */
 main > div.projects {
   grid-row: 2 / -1;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  grid-auto-rows: 200px;
+  gap: 10px;
 }
 
-
+div.projects > div.card {
+  background-color: deeppink;
+}
 
 /* main announcements */
 main > div.announcements {
+  background-color: chartreuse;
   grid-row: 2;
 }
 
 /* main trending */
 main > div.trending {
+  background-color: darkorange;
   grid-row: 4;
 }
