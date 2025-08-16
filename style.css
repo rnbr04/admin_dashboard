@@ -139,7 +139,7 @@ div.card > ul {
 }
 
 /* main announcements */
-main > div.announcements {
+main > ul.announcements {
   background-color: chartreuse;
   grid-row: 2;
 }
