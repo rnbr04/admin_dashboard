@@ -53,6 +53,10 @@ ul {
   list-style: none;
 }
 
+input, button {
+  appearance: none;
+}
+
 /* page layout */
 body {
   font-family: system-ui, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
@@ -61,8 +65,7 @@ body {
 .container {
   display: grid;
   grid-template-columns: [dashboard-start] 1fr [header-start main-start] 4fr;
-  grid-template-rows: [dashboard-start] 80px [main-start] 1fr [dashboard-end main-end];
-  gap: 10px;
+  grid-template-rows: [dashboard-start] 150px [main-start] 1fr [dashboard-end main-end];
 }
 
 aside {
@@ -119,20 +122,96 @@ header {
     ;
 }
 
-header > input[type="search"] {
+header > div.searchbar {
   grid-area: search;
+  display: grid;
+  grid-template-columns: 30px 1fr;
+  gap: 10px;
+}
+
+div.searchbar > input {
+  width: 80%;
+  height: 30px;
+  border: none;
+  border-radius: 1rem;
+  padding-left: 1%;
+  padding-right: 1%;
+  background-color: #efefef;
 }
 
 header > div.profile {
   grid-area: profile;
+  display: grid;
+  grid-template-columns: 1fr 40px 1fr;
+  align-items: center;
+  gap: 20px
+}
+
+div.profile > .notif {
+  justify-self: end;
+  padding: 0.3rem;
+  border-radius: 1rem;
+  border: none;
+  background-color: aqua;
+}
+
+div.profile > .notif:hover {
+  background-color: #97f5f5;
+}
+
+div.profile > .notif:active {
+  background-color: aqua;
+}
+
+div.profile > .profile-icon {
+  width: 40px;
+  justify-self: start;
+}
+
+.profile-icon > img {
+  border-radius: 100%;
+}
+
+div.profile > .profile-name {
+  font-weight: bold;
 }
 
 header > form {
   grid-area: form;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: 2rem;
+  gap: 10px;
+  align-self: end;
+}
+
+form > button {
+  background-color: red;
+  color: white;
+  border-radius: 1rem;
 }
 
 header > div.greeting {
   grid-area: greeting;
+  display: grid;
+  grid-template-columns: 1fr 7fr;
+}
+
+div.greeting > .profile-icon {
+  width: 60px;
+  grid-row: span 2;
+}
+
+div.greeting > .greet, div.greeting > .user-name {
+  font-weight: bold;
+}
+
+div.greeting > .greet {
+  font-size: 0.9rem;
+}
+
+div.greeting > .user-name {
+  font-size: 1.3rem;
 }
 
 /* main */
