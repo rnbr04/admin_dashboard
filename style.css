@@ -258,9 +258,20 @@ div.card > ul.options {
 
 /* main announcements */
 main > ul.announcements {
-  padding: 15px;
+  padding: 20px;
   background-color: chartreuse;
   grid-row: 2;
+}
+
+ul.announcements li.breakline {
+  height: 1px;
+  border-bottom: 1px solid black;
+  margin-top: 10px;
+  margin-bottom: 10px;
+}
+
+ul.announcements div.title {
+  font-weight: bold;
 }
 
 /* main trending */
