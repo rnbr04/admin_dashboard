@@ -71,20 +71,62 @@ body {
 aside {
   grid-column: dashboard-start;
   grid-row: dashboard-start / dashboard-end;
+  background-color: #B9375D;
+  color: #EEEEEE;
 }
 
 header {
   grid-column: header-start;
+  background-color: #D25D5D;
+  color: #EEEEEE
 }
 
 main {
   grid-column: main-start;
   grid-row: main-start main-end;
+  background-color: #E7D3D3;
+}
+
+main div.card, main ul.announcements, main ul.trending {
+  background-color: #EEEEEE;
+}
+
+div.searchbar > input {
+  background-color: #EEEEEE;
+}
+
+div.profile > .notif {
+  background-color: #D25D5D;
+}
+
+div.profile > .notif:hover {
+  background-color: #B9375D;
+}
+
+div.profile > .notif:active {
+  transform: scale(0.9);
+}
+
+form > button {
+  background-color: #E7D3D3;
+  color: #B9375D;
+}
+
+form > button:hover {
+  background-color: #B9375D;
+  color: #EEEEEE
+}
+
+form > button:active {
+  transform: scale(0.9);
+}
+
+main span, main div {
+  color: #B9375D;
 }
 
 /* dashboard */
 aside {
-  background-color: antiquewhite;
   padding-left: 15px;
   padding-top: 15px;
   display: grid;
@@ -110,7 +152,6 @@ aside > ul {
 
 /* header */
 header {
-  background-color: aqua;
   padding: 15px;
   display: grid;
   gap: 10px;
@@ -136,7 +177,6 @@ div.searchbar > input {
   border-radius: 1rem;
   padding-left: 1%;
   padding-right: 1%;
-  background-color: #efefef;
 }
 
 header > div.profile {
@@ -152,15 +192,6 @@ div.profile > .notif {
   padding: 0.3rem;
   border-radius: 1rem;
   border: none;
-  background-color: aqua;
-}
-
-div.profile > .notif:hover {
-  background-color: #97f5f5;
-}
-
-div.profile > .notif:active {
-  background-color: aqua;
 }
 
 div.profile > .profile-icon {
@@ -186,9 +217,9 @@ header > form {
 }
 
 form > button {
-  background-color: red;
-  color: white;
+  font-weight: bold;
   border-radius: 1rem;
+  border: none;
 }
 
 header > div.greeting {
@@ -216,7 +247,6 @@ div.greeting > .user-name {
 
 /* main */
 main {
-  background-color: brown;
   padding: 15px 15px 50px;
   display: grid;
   grid-template-columns: 5fr 2fr;
@@ -242,7 +272,6 @@ main > div.projects {
 
 div.projects > div.card {
   padding: 10px;
-  background-color: deeppink;
   display: grid;
   grid-template-rows: 30px 1fr 30px;
 }
@@ -258,10 +287,13 @@ div.card > ul.options {
   gap: 10px;
 }
 
+ul.options svg {
+  height: 20px;
+}
+
 /* main announcements */
 main > ul.announcements {
   padding: 20px;
-  background-color: chartreuse;
   grid-row: 2;
 }
 
@@ -279,7 +311,6 @@ ul.announcements div.title {
 /* main trending */
 main > ul.trending {
   align-self: center;
-  background-color: darkorange;
   grid-row: 4;
   display: grid;
   grid-template-columns: 1fr 3fr;
@@ -293,4 +324,14 @@ ul.trending > li.profile-icon {
 
 li.profile-icon > img {
   mask-image: radial-gradient(black 45%, transparent 0%);
+}
+
+/* set icon colors */
+
+aside img, .searchbar img, header button > img  {
+  filter: invert(100%);
+}
+
+main ul.options svg {
+  fill: #B9375D;
 }
