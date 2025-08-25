@@ -259,6 +259,14 @@ main > span {
   font-size: 1.25rem;
 }
 
+.card {
+  border-left: 8px solid #D25D5D;
+}
+
+.card, .announcements, .trending {
+  border-radius: 0.5rem;
+}
+
 /* main projects */
 main > div.projects {
   grid-row: 2 / -1;
@@ -299,7 +307,7 @@ main > ul.announcements {
 
 ul.announcements li.breakline {
   height: 1px;
-  border-bottom: 1px solid black;
+  border-bottom: 1px solid #D25D5D;
   margin-top: 10px;
   margin-bottom: 10px;
 }
