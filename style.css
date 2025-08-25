@@ -168,7 +168,7 @@ div.profile > .profile-icon {
   justify-self: start;
 }
 
-.profile-icon > img {
+div.profile-icon > img {
   border-radius: 100%;
 }
 
@@ -217,10 +217,10 @@ div.greeting > .user-name {
 /* main */
 main {
   background-color: brown;
-  padding: 15px;
+  padding: 15px 15px 50px;
   display: grid;
-  grid-template-columns: 2fr 1fr;
-  grid-template-rows: repeat(2, 50px 1fr);
+  grid-template-columns: 5fr 2fr;
+  grid-template-rows: 50px 2fr 50px 1fr;
   gap: 10px;
 }
 
@@ -234,15 +234,17 @@ main > div.projects {
   grid-row: 2 / -1;
   display: grid;
   grid-template-columns: repeat(2, 1fr);
+  grid-template-rows: 250px;
   grid-auto-rows: 250px;
-  gap: 10px;
+  column-gap: 20px;
+  row-gap: 30px;
 }
 
 div.projects > div.card {
   padding: 10px;
   background-color: deeppink;
   display: grid;
-  grid-auto-rows: 30px 1fr 30px;
+  grid-template-rows: 30px 1fr 30px;
 }
 
 div.card > div.title {
@@ -276,7 +278,19 @@ ul.announcements div.title {
 
 /* main trending */
 main > ul.trending {
-  padding: 15px;
+  align-self: center;
   background-color: darkorange;
   grid-row: 4;
+  display: grid;
+  grid-template-columns: 1fr 3fr;
+  grid-auto-rows: 85px;
+  align-items: center;
+}
+
+ul.trending > li.profile-icon {
+  width: 100px;
+}
+
+li.profile-icon > img {
+  mask-image: radial-gradient(black 45%, transparent 0%);
 }
