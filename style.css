@@ -63,6 +63,7 @@ body {
 }
 
 .container {
+  min-height: 100vh;
   display: grid;
   grid-template-columns: [dashboard-start] 1fr [header-start main-start] 4fr;
   grid-template-rows: [dashboard-start] 150px [main-start] 1fr [dashboard-end main-end];
@@ -87,7 +88,7 @@ main {
   background-color: #E7D3D3;
 }
 
-main div.card, main ul.announcements, main ul.trending {
+main div.card, main ul {
   background-color: #EEEEEE;
 }
 
@@ -256,18 +257,16 @@ main {
   padding: 15px 15px 50px;
   display: grid;
   grid-template-columns: 5fr 2fr;
-  grid-template-rows: 50px 2fr 50px 1fr;
   gap: 10px;
 }
 
-main > span {
+main span.project-title, span.announcement-title, span.trending-title {
   font-weight: bold;
   font-size: clamp(1rem, 2vw, 1.25rem);
 }
 
 /* main projects */
-main > div.projects {
-  grid-row: 2 / -1;
+main div.cards {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(250px,1fr));
   grid-auto-rows: clamp(250px, 250px + 9vh, 350px);
@@ -275,7 +274,7 @@ main > div.projects {
   font-size: min(100%, 1rem);
 }
 
-div.projects > div.card {
+div.cards > div.card {
   padding: 10px;
   display: grid;
   grid-template-rows: 30px 1fr 30px;
@@ -296,7 +295,7 @@ div.card > ul.options {
   border-left: 8px solid #D25D5D;
 }
 
-.card, .announcements, .trending {
+.card, .announcements ul, .trending ul {
   border-radius: 0.5rem;
 }
 
@@ -304,41 +303,50 @@ ul.options svg {
   height: 20px;
 }
 
+/* right-bar */
+.right-bar {
+  display: flex;
+  flex-flow: column;
+  grid-template-rows: 1fr 1fr;
+  gap: 10px;
+}
+
 /* main announcements */
-main > ul.announcements {
+
+.announcements ul {
+  display: flex;
+  flex-flow: column;
   align-self: start;
   padding: 20px;
-  grid-row: 2;
   font-size: clamp(0.5rem, 2vw, 1rem);
 }
 
-ul.announcements li.breakline {
+.announcements li.breakline {
   height: 1px;
   border-bottom: 1px solid #D25D5D;
   margin-top: 10px;
   margin-bottom: 10px;
 }
 
-ul.announcements div.title {
+.announcements div.title {
   font-weight: bold;
 }
 
 /* main trending */
-main > ul.trending {
-  align-self: start;
-  grid-row: 4;
-  display: grid;
-  grid-template-columns: 1fr 3fr;
-  grid-auto-rows: 85px;
-  align-items: center;
+main div.trending {
+  display: flex;
+  flex-flow: column;
 }
 
-ul.trending > li.profile-icon {
+div.trending img {
   width: 100px;
+  mask-image: radial-gradient(black 45%, transparent 0%);
 }
 
-li.profile-icon > img {
-  mask-image: radial-gradient(black 45%, transparent 0%);
+div.trending li {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
 }
 
 /* set icon colors */
@@ -352,7 +360,7 @@ main ul.options svg {
 }
 
 /* main shadows */
-div.projects > div.card, main > ul.announcements, main > ul.trending {
+div.card, main ul {
   position: relative;
   box-shadow: 8px 9px 20px -20px #B9375D;
 }
