@@ -161,6 +161,8 @@ header {
     "search profile"
     "greeting form"
     ;
+  position: relative;
+  box-shadow: 0px 3px 15px -5px #B9375D;
 }
 
 header > div.searchbar {
@@ -342,4 +344,10 @@ aside img, .searchbar img, header button > img  {
 
 main ul.options svg {
   fill: #B9375D;
+}
+
+/* main shadows */
+div.projects > div.card, main > ul.announcements, main > ul.trending {
+  position: relative;
+  box-shadow: 8px 9px 20px -20px #B9375D;
 }
